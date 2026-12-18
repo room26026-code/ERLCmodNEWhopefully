@@ -10,12 +10,12 @@ import {
 	sessionCookieScopes
 } from '$lib/server/session';
 
-const guardedPaths = ['/guilds', '/settings', '/billing'];
+const guardedPaths = ['/guilds', '/settings', '/billing', '/welcome', '/make-server', '/members'];
 const guardedGuildRoutes = /^\/\d{17,20}\/(dashboard|panel)(\/|$)/;
 
-const summary = `# ERM Systems
+const summary = `# ERLCmod Systems
 
-ERM gives roleplay communities the tools to manage staff, sessions, moderations, shifts, logs, and server activity from one clean dashboard.
+ERLCmod gives roleplay communities the tools to manage staff, sessions, moderations, shifts, logs, and server activity from one clean dashboard.
 
 ## Pages
 
@@ -145,7 +145,7 @@ const handleGuard: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	if (event.locals.token && event.url.pathname === '/login') {
+	if (event.locals.token && (event.url.pathname === '/login' || event.url.pathname === '/signup')) {
 		if (await event.locals.session) {
 			redirect(303, safeReturnTo(event.url.searchParams.get('returnTo')));
 		}

@@ -2,6 +2,8 @@ import { env } from '$env/dynamic/private';
 import { getAffiliates } from './affiliates';
 import { revokeSession } from './session';
 import { TtlCache } from './cache';
+import { getServersForMember, getServerById } from './servers';
+import { getSession } from './session';
 
 export interface Guild {
 	id: string;
@@ -112,7 +114,34 @@ export function cachedGuilds(token: string): Guild[] | undefined {
 	return guilds.get(token);
 }
 
+async function resolveUserId(token: string): Promise<string | null> {
+	const session = await getSession(token);
+	if (!session || session === 'invalid') return null;
+	return session.id;
+}
+
+function toGuild(server: { id: string; name: string; ownerId: string }, userId: string): Guild {
+	const isOwner = server.ownerId === userId;
+	return {
+		id: server.id,
+		name: server.name,
+		iconUrl: '',
+		bannerUrl: '',
+		permissionLevel: isOwner ? 3 : 1,
+		applicationAccess: isOwner,
+		overviewEnabled: true,
+		pinned: false
+	};
+}
+
 export async function getGuilds(token: string, guildId?: string): Promise<Guild[] | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		const userId = await resolveUserId(token);
+		if (!userId) return null;
+		const list = getServersForMember(userId).map((s) => toGuild(s, userId));
+		return list;
+	}
+
 	const cached = guilds.get(token);
 	if (cached && (!guildId || cached.some((entry) => entry.id === guildId))) return cached;
 

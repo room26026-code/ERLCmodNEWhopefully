@@ -1,0 +1,48 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "VITE_INTERNAL_URL",
+      "description": "Base URL of the ERM private backend (e.g. https://api.ermbot.xyz). All server-side data fetches go here. Required for the app to function.",
+      "requiredAtBoot": true,
+      "generatedForDevelopment": true
+    },
+    {
+      "name": "BACKEND_PUBLIC_URL",
+      "description": "Overrides VITE_INTERNAL_URL for the OAuth redirect and some settings. Optional.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "PUBLIC_TURNSTILE_SITE_KEY",
+      "description": "Cloudflare Turnstile site key for the login captcha. Optional - login skips captcha verification when absent.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "TURNSTILE_SECRET_KEY",
+      "description": "Cloudflare Turnstile secret key for server-side captcha verification. Optional - login skips verification when absent.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "ENVIRONMENT",
+      "description": "Feature gate: 'staging' switches session cookie to authTokenStaging; 'affiliates' toggles affiliates UI. Optional.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "BODY_SIZE_LIMIT",
+      "description": "Max request body size (e.g. 5M). Optional, defaults to 5M.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "UMAMI_SCRIPT_URL",
+      "description": "Umami analytics script URL. Optional.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "UMAMI_WEBSITE_ID",
+      "description": "Umami analytics website ID. Optional.",
+      "requiredAtBoot": false
+    }
+  ]
+}

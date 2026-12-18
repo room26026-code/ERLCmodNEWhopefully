@@ -9,12 +9,12 @@
 	import { features } from '$lib/features';
 	import { utm } from '$lib/utm';
 
-	const showcase = features.filter((feature) => feature.image);
+
 </script>
 
 <Meta
-	title="Features - ERM Systems"
-	description="Every system ERM runs for your community, from live moderation to staff quotas. Open any one to see how it works."
+	title="Features - ERLCmod Systems"
+	description="Every system ERLCmod runs for your community, from live moderation to staff quotas. Open any one to see how it works."
 />
 
 <section class="relative overflow-hidden">
@@ -29,7 +29,7 @@
 			Everything you need to be the best.
 		</h1>
 		<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-balance text-muted">
-			Every system ERM runs for your community, from live moderation to staff quotas. Open any one
+			Every system ERLCmod runs for your community, from live moderation to staff quotas. Open any one
 			to see how it works.
 		</p>
 
@@ -39,7 +39,7 @@
 				data-sveltekit-reload
 				class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
 			>
-				Invite ERM
+				Invite ERLCmod
 			</a>
 			<a
 				href={resolve('/guilds')}
@@ -52,27 +52,9 @@
 </section>
 
 <section class="mx-auto flex max-w-350 flex-col gap-24 px-6 pb-28 lg:gap-32">
-	{#each showcase as feature, i (feature.slug)}
-		<article class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-			<div
-				use:reveal={{ from: i % 2 === 0 ? 'right' : 'left' }}
-				class="overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-2xl shadow-black/60 {i %
-					2 ===
-				0
-					? 'lg:order-last'
-					: ''}"
-			>
-				{#if feature.image}
-					<enhanced:img
-						src={feature.image}
-						alt="{feature.title} in the ERM dashboard"
-						class="w-full rounded-lg"
-						loading={i === 0 ? 'eager' : 'lazy'}
-					/>
-				{/if}
-			</div>
-
-			<div use:reveal={{ from: i % 2 === 0 ? 'left' : 'right' }}>
+	{#each features as feature, i (feature.slug)}
+		<article class="mx-auto max-w-2xl">
+			<div use:reveal>
 				<div class="flex items-center gap-3">
 					<div class="flex h-10 w-10 items-center justify-center rounded-lg border border-line">
 						<feature.icon class="h-5 w-5" strokeWidth={1.6} />
@@ -114,7 +96,7 @@
 		</h2>
 
 		<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-balance text-muted">
-			That is three of them. Everything else ERM runs for your community is set up from the same
+			That is three of them. Everything else ERLCmod runs for your community is set up from the same
 			dashboard, and more of it will be shown here soon.
 		</p>
 
@@ -124,7 +106,7 @@
 				data-sveltekit-reload
 				class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
 			>
-				Invite ERM
+				Invite ERLCmod
 			</a>
 			<a
 				href={resolve('/guilds')}

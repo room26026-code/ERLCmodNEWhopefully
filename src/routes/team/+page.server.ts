@@ -2,7 +2,7 @@ import { avatarUrl, getProfile } from '$lib/server/discord';
 import type { PageServerLoad } from './$types';
 
 const roster: { role: string; ids: string[] }[] = [
-	{ role: 'ERM Team', ids: ['803488329307258921', '824694141728063508'] },
+	{ role: 'ERLCmod Team', ids: ['803488329307258921', '824694141728063508'] },
 	{ role: 'Managers', ids: ['707064490826530888', '730375236197023785'] },
 	{ role: 'Senior Support', ids: ['902176548109582386'] },
 	{

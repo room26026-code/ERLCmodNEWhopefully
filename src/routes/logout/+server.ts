@@ -1,15 +1,11 @@
 import { redirect } from '@sveltejs/kit';
-import { revokeSession, sessionCookie } from '$lib/server/session';
-import { endSession } from '$lib/server/user';
+import { revokeSession, sessionCookie, clearSessionCookie } from '$lib/server/session';
 import type { RequestHandler } from './$types';
 
-export const POST: RequestHandler = async ({ cookies }) => {
+export const POST: RequestHandler = async ({ cookies, url }) => {
 	const token = cookies.get(sessionCookie);
-	if (token) {
-		await endSession(token);
-		revokeSession(token);
-	}
+	if (token) revokeSession(token);
 
-	cookies.delete(sessionCookie, { path: '/' });
+	clearSessionCookie(cookies, url);
 	redirect(303, '/?logout=success');
 };

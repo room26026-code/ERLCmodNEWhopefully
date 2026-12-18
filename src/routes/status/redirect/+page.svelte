@@ -18,10 +18,10 @@
 	});
 </script>
 
-<Meta title="Status - ERM Systems" noindex />
+<Meta title="Status - ERLCmod Systems" noindex />
 
 <section class="mx-auto flex min-h-[70vh] max-w-130 flex-col justify-center px-6 text-center">
-	<h1 class="text-3xl font-bold tracking-[-0.03em]">You're leaving ERM Systems</h1>
+	<h1 class="text-3xl font-bold tracking-[-0.03em]">You're leaving ERLCmod Systems</h1>
 
 	<p class="mt-4 text-muted">
 		Redirecting you to our status page in {seconds}

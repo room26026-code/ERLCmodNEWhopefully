@@ -3,10 +3,10 @@
 	import Meta from '$lib/components/Meta.svelte';
 
 	const description =
-		'The terms of service governing your use of the ERM Systems bot, dashboard and website.';
+		'The terms of service governing your use of the ERLCmod Systems bot, dashboard and website.';
 </script>
 
-<Meta title="Terms of Service - ERM Systems" {description} />
+<Meta title="Terms of Service - ERLCmod Systems" {description} />
 
 <section class="relative overflow-hidden">
 	<div

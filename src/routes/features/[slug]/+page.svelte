@@ -21,7 +21,7 @@
 	);
 </script>
 
-<Meta title="{feature.title} - ERM Systems" description={feature.summary} />
+<Meta title="{feature.title} - ERLCmod Systems" description={feature.summary} />
 
 <article class="relative overflow-hidden">
 	<div
@@ -58,7 +58,7 @@
 			>
 				<enhanced:img
 					src={feature.image}
-					alt="{feature.title} in the ERM dashboard"
+					alt="{feature.title} in the ERLCmod dashboard"
 					class="w-full rounded-lg"
 				/>
 			</div>
@@ -86,7 +86,7 @@
 						data-sveltekit-reload
 						class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
 					>
-						Invite ERM
+						Invite ERLCmod
 					</a>
 					<a
 						href={resolve('/guilds')}

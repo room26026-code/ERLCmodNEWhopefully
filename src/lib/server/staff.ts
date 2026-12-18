@@ -187,6 +187,7 @@ function readInfraction(raw: Record<string, unknown>, position: number): Infract
 }
 
 export async function getInfractions(token: string, guildId: string): Promise<Infraction[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
 	const reply = await call(token, guildId, '/Infractions');
 	if (!reply?.ok) return null;
 
@@ -198,6 +199,7 @@ export async function getUserInfractions(
 	guildId: string,
 	userId: string
 ): Promise<Infraction[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
 	const reply = await call(token, guildId, `/${userId}/Infractions`);
 	if (!reply?.ok) return null;
 
@@ -456,7 +458,7 @@ export async function previewWave(
 
 	const preview = readPreview(reply.body);
 	if (!preview) {
-		return { message: 'ERM sent back a preview we could not read. Try again in a moment.' };
+		return { message: 'ERLCmod sent back a preview we could not read. Try again in a moment.' };
 	}
 
 	return { preview };
@@ -624,7 +626,7 @@ export async function saveShiftSnapshot(
 
 	const code = string(reply.body.code);
 	if (!code) {
-		return { message: 'ERM sent back a snapshot we could not read. Try again in a moment.' };
+		return { message: 'ERLCmod sent back a snapshot we could not read. Try again in a moment.' };
 	}
 
 	return { code };

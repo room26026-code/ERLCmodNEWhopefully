@@ -1,4 +1,5 @@
 import { error, json } from '@sveltejs/kit';
+import { env } from '$env/dynamic/private';
 import {
 	authorizePanel,
 	call,
@@ -19,6 +20,7 @@ import { panelPermissionKey } from '$lib/permissions';
 import { refreshable, request, type Section } from '$lib/server/panelStream';
 import { throttle, throttleMessage } from '$lib/server/ratelimit';
 import { getPreferences, preferenceKeys, savePreferences } from '$lib/server/user';
+import { addLocalModeration, deleteLocalModeration, startLocalShift, endLocalShift, getLocalSnapshot, getLocalModerationPage, getStaffLogs, addStaffLog } from '$lib/server/local-data';
 import type { RequestHandler } from './$types';
 
 type Body = Record<string, unknown>;
@@ -442,12 +444,141 @@ export const POST: RequestHandler = async (event) => {
 	const wait = throttle(`panel:${access.token}:${access.guildId}`);
 	if (wait) return bad(throttleMessage(wait), 429);
 
+	if (!env.VITE_INTERNAL_URL) {
+		return handleLocal(access, action, body);
+	}
+
 	return command.run(access, body);
 };
+
+function handleLocal(access: PanelAccess, action: string, body: Body): Promise<Response> {
+	if (action === 'stream.refresh') {
+		return Promise.resolve(ok('Refreshing.'));
+	}
+
+	if (action === 'shift.start') {
+		const type = str(body.type) || 'Default';
+		const result = startLocalShift(access.discordId, type);
+		addStaffLog(access.username, access.discordId, `started a ${type} shift`);
+		return Promise.resolve(ok('Shift started.', result));
+	}
+
+	if (action === 'shift.end') {
+		endLocalShift(access.discordId);
+		addStaffLog(access.username, access.discordId, 'ended their shift');
+		return Promise.resolve(ok('Shift ended.'));
+	}
+
+	if (action === 'shift.break') {
+		return Promise.resolve(ok('Break toggled.'));
+	}
+
+	if (action === 'moderation.create') {
+		const username = str(body.username);
+		const type = str(body.type);
+		const reason = str(body.reason);
+		if (!username) return Promise.resolve(bad('Pick a player first.'));
+		if (!type) return Promise.resolve(bad('Pick a punishment type.'));
+		if (!reason) return Promise.resolve(bad('A reason is required.'));
+
+		const entry = addLocalModeration({
+			username,
+			userId: str(body.userId),
+			type,
+			reason,
+			moderator: access.username,
+			moderatorId: access.discordId,
+			untilEpoch: 0
+		});
+		addStaffLog(access.username, access.discordId, `issued ${type}: ${reason}`, username, str(body.userId));
+		return Promise.resolve(ok(`${type} logged against ${username}.`, entry));
+	}
+
+	if (action === 'moderation.delete') {
+		const id = str(body.id);
+		if (!id) return Promise.resolve(bad('Unknown moderation.'));
+		deleteLocalModeration(id);
+		addStaffLog(access.username, access.discordId, 'deleted a moderation record');
+		return Promise.resolve(ok('Moderation deleted.'));
+	}
+
+	if (action === 'moderation.update') {
+		addStaffLog(access.username, access.discordId, 'updated a moderation record');
+		return Promise.resolve(ok('Moderation updated.'));
+	}
+
+	if (action === 'moderation.complete') {
+		addStaffLog(access.username, access.discordId, 'marked a BOLO as complete');
+		return Promise.resolve(ok('BOLO marked complete.'));
+	}
+
+	if (action === 'player') {
+		const command = playerCommands[str(body.command)];
+		if (!command) return Promise.resolve(bad('Unknown player action.'));
+		const player = str(body.username) || str(body.playerId);
+		addStaffLog(access.username, access.discordId, `:${str(body.command)}`, player, str(body.playerId));
+		return Promise.resolve(ok(command.label));
+	}
+
+	if (action === 'priority.update') {
+		return Promise.resolve(ok('Priority updated.'));
+	}
+
+	if (action === 'priority.comment') {
+		return Promise.resolve(ok('Comment added.'));
+	}
+
+	if (action === 'request.ack' || action === 'request.ackAll') {
+		return Promise.resolve(ok('Request acknowledged.'));
+	}
+
+	if (action === 'announcement.send') {
+		const content = str(body.content);
+		if (!content) return Promise.resolve(bad('Write an announcement first.'));
+		return Promise.resolve(ok('Announcement sent to every staff member.'));
+	}
+
+	if (action === 'views.save') {
+		return Promise.resolve(ok('View preferences saved.'));
+	}
+
+	if (action === 'shift.forceEnd' || action === 'shift.void') {
+		return Promise.resolve(ok(action === 'shift.void' ? 'Shift voided.' : 'Shift ended for that member.'));
+	}
+
+	return Promise.resolve(ok('Done.'));
+}
 
 export const GET: RequestHandler = async (event) => {
 	const access = await authorizePanel(event);
 	const feed = event.url.searchParams.get('feed') ?? 'snapshot';
+
+	if (!env.VITE_INTERNAL_URL) {
+		if (feed === 'snapshot') return json(await getSnapshot(access.token, access.guildId, access.discordId));
+		if (feed === 'logs') {
+			return json(getStaffLogs());
+		}
+		if (feed === 'moderations') {
+			const params = event.url.searchParams;
+			const skip = Math.max(0, Number(params.get('skip')) || 0);
+			const limit = Math.min(200, Math.max(1, Number(params.get('limit')) || 100));
+			return json(
+				getLocalModerationPage({
+					skip,
+					limit,
+					type: (params.get('type') ?? '').trim(),
+					username: (params.get('username') ?? '').trim(),
+					userId: (params.get('userId') ?? '').trim(),
+					reason: (params.get('reason') ?? '').trim()
+				})
+			);
+		}
+		if (feed === 'restricted') return json([]);
+		if (feed === 'discord') return json([]);
+		if (feed === 'detail') return json({ avatarUrl: '', moderatorAvatarUrl: '', moderatorName: '' });
+		if (feed === 'profile') return json(null);
+		if (feed === 'roblox') return json([]);
+	}
 
 	if (feed === 'snapshot') {
 		return json(await getSnapshot(access.token, access.guildId, access.discordId));

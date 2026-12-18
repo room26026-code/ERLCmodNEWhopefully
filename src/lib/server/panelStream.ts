@@ -11,6 +11,7 @@ import {
 	loadShifts,
 	refreshLogs
 } from './panel';
+import { getLocalSnapshot } from './local-data';
 
 export const sections = [
 	'server',
@@ -300,6 +301,31 @@ export function subscribe(
 	discordId: string,
 	send: Send
 ): () => void {
+	if (!env.VITE_INTERNAL_URL) {
+		const snapshot = getLocalSnapshot(guildId, discordId);
+
+		send('status', { connected: true });
+		send('server', snapshot.server);
+		send('logs', { entries: snapshot.logs, issues: snapshot.logIssues });
+		send('shifts', snapshot.shifts);
+		send('moderations', snapshot.moderations);
+		send('priorities', snapshot.priorities);
+		send('requests', snapshot.requests);
+		send('mine', { myShift: snapshot.myShift, myHistory: snapshot.myHistory });
+
+		const timer = setInterval(() => {
+			const fresh = getLocalSnapshot(guildId, discordId);
+			send('server', fresh.server);
+			send('logs', { entries: fresh.logs, issues: fresh.logIssues });
+			send('shifts', fresh.shifts);
+			send('moderations', fresh.moderations);
+			send('priorities', fresh.priorities);
+			send('requests', fresh.requests);
+		}, 30_000);
+
+		return () => clearInterval(timer);
+	}
+
 	const existing = guilds.get(guildId);
 	const current = existing ?? open();
 

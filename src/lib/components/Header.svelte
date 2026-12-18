@@ -167,8 +167,8 @@
 	<div
 		class="pointer-events-auto mx-auto flex h-14 items-center gap-4 border bg-bg/40 backdrop-blur-xl transition-[max-width,padding,border-color,box-shadow] duration-300 ease-out pointer-coarse:bg-bg pointer-coarse:backdrop-blur-none {shell}"
 	>
-		<a href={resolve('/')} class="tap shrink-0" aria-label="ERM Systems">
-			<img src="/branding/ERMred.svg" alt="ERM" class="h-6 w-6" />
+		<a href={resolve('/')} class="tap shrink-0" aria-label="ERLCmod">
+			<img src="/branding/erlcmod.png" alt="ERLCmod" class="h-7 w-auto" />
 		</a>
 
 		<span class="hidden h-5 w-px bg-white/12 md:block"></span>
@@ -257,13 +257,8 @@
 						{#if user}
 							{@const userId = user.id}
 							<img
-								src={user.avatarUrl}
+								src={user.avatarUrl || defaultAvatar(userId)}
 								alt=""
-								onerror={(event) => {
-									const image = event.currentTarget as HTMLImageElement;
-									const fallback = defaultAvatar(userId);
-									if (image.src !== fallback) image.src = fallback;
-								}}
 								class="h-7 w-7 rounded-full"
 							/>
 						{:else}
@@ -317,11 +312,10 @@
 			{:else}
 				<a
 					href={resolve('/login')}
-					data-sveltekit-reload
-					aria-label="Continue with Discord"
-					class="tap hidden rounded-full ring-1 ring-white/10 transition-shadow hover:ring-white/25 md:block"
+					aria-label="Sign in"
+					class="tap hidden items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors hover:bg-white/5 md:flex"
 				>
-					<img src={avatar} alt="" class="h-7 w-7 rounded-full" />
+					Sign in
 				</a>
 			{/if}
 
@@ -351,7 +345,7 @@
 		transition:fly={{ x: 320, duration: 250, opacity: 1 }}
 	>
 		<div class="flex h-14 shrink-0 items-center justify-between border-b border-line px-4">
-			<img src="/branding/ERMred.svg" alt="ERM" class="h-6 w-6" />
+			<img src="/branding/erlcmod.png" alt="ERLCmod" class="h-7 w-auto" />
 			<button
 				type="button"
 				onclick={() => (open = false)}
@@ -424,13 +418,8 @@
 							{#if user}
 								{@const userId = user.id}
 								<img
-									src={user.avatarUrl}
+									src={user.avatarUrl || defaultAvatar(userId)}
 									alt=""
-									onerror={(event) => {
-										const image = event.currentTarget as HTMLImageElement;
-										const fallback = defaultAvatar(userId);
-										if (image.src !== fallback) image.src = fallback;
-									}}
 									class="h-7 w-7 rounded-full"
 								/>
 								<span class="truncate text-sm font-medium">{user.username}</span>
@@ -471,12 +460,10 @@
 				{:else}
 					<a
 						href={resolve('/login')}
-						data-sveltekit-reload
 						onclick={() => (open = false)}
 						class="m-3 flex items-center justify-center gap-3 rounded-lg bg-white/5 px-3 py-2.5 transition-colors hover:bg-white/10"
 					>
-						<img src={avatar} alt="" class="h-7 w-7 rounded-full" />
-						<span class="text-sm font-medium">Continue with Discord</span>
+						<span class="text-sm font-medium">Sign in</span>
 					</a>
 				{/if}
 			</div>
