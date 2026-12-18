@@ -10,8 +10,8 @@
 </script>
 
 <Meta
-	title="Account Terminated - ERM Systems"
-	description="This ERM account has been terminated."
+	title="Account Terminated - ERLCmod"
+	description="This ERLCmod account has been terminated."
 	noindex
 />
 
@@ -43,7 +43,7 @@
 			</h1>
 
 			<p class="mt-5 text-lg leading-relaxed text-balance text-muted">
-				Your account has been terminated from ERM for violating ERM's Terms of Service. If you think
+				Your account has been terminated from ERLCmod for violating ERLCmod's Terms of Service. If you think
 				this is incorrect, contact us at
 				<a
 					href="https://discord.gg/Qm8tEYr7at"

@@ -6,7 +6,7 @@
 </script>
 
 <Meta
-	title="Discontinued - ERM Systems"
+	title="Discontinued - ERLCmod"
 	description="Themes have been discontinued for the time being."
 	noindex
 />

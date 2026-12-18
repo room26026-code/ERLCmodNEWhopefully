@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Search from '@lucide/svelte/icons/search';
 	import { resolve } from '$app/paths';
 	import Meta from '$lib/components/Meta.svelte';
@@ -74,27 +73,18 @@
 </script>
 
 <Meta
-	title="Shard Status - ERM Systems"
-	description="Live shard health and uptime for the ERM Systems bot."
+	title="Shard Status - ERLCmod Systems"
+	description="Live shard health and uptime for the ERLCmod Systems bot."
 />
 
 <section class="mx-auto max-w-350 px-6 py-16">
 	<div class="flex flex-wrap items-center gap-4">
 		<h1 class="text-4xl font-bold tracking-[-0.03em]">Shard Status</h1>
 
-		<a
-			href={resolve('/status/redirect')}
-			target="_blank"
-			rel="noopener"
-			aria-label="Service status"
-			class="ml-auto flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/8 sm:px-4 pointer-coarse:py-3"
-		>
-			<span class="hidden sm:inline">Service status</span>
-			<ExternalLink class="h-4 w-4" />
-		</a>
+
 	</div>
 
-	<p class="mt-3 text-muted">Live latency for every shard ERM is running.</p>
+	<p class="mt-3 text-muted">Live latency for every shard ERLCmod is running.</p>
 
 	<div class="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_320px]">
 		{#if loading}

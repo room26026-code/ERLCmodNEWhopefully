@@ -39,6 +39,29 @@ export async function authorizePanel(event: PanelEvent): Promise<PanelAccess> {
 
 	const token = event.cookies.get(sessionCookie) ?? '';
 	const guildId = event.params.guildID ?? '';
+
+	if (!env.VITE_INTERNAL_URL) {
+		const { getServerById } = await import('./servers');
+		const { getSession } = await import('./session');
+		const session = await getSession(token);
+		const userId = session && session !== 'invalid' ? session.id : '';
+		const server = getServerById(guildId);
+		if (!server || !userId || !server.members.includes(userId)) {
+			error(404, 'You do not have access to that server.');
+		}
+		const isOwner = server.ownerId === userId;
+		const permissions = await getPermissions(token, guildId);
+		return {
+			token,
+			discordId: userId,
+			username: user.username,
+			guildId,
+			guild: { id: server.id, name: server.name, iconUrl: '' },
+			level: isOwner ? 3 : 1,
+			permissions
+		};
+	}
+
 	if (!/^\d{17,20}$/.test(guildId)) error(404, 'You do not have access to that server.');
 
 	const guilds = await getGuilds(token, guildId);
@@ -482,6 +505,11 @@ export async function getSnapshot(
 	guildId: string,
 	discordId: string
 ): Promise<Snapshot> {
+	if (!env.VITE_INTERNAL_URL) {
+		const { getLocalSnapshot } = await import('./local-data');
+		return getLocalSnapshot(guildId, discordId);
+	}
+
 	if (!logCache.stale(guildId)?.length) await refreshLogs(token, guildId).catch(() => null);
 
 	const [server, shifts, myShift, myHistory, moderations, priorities, requests] = await Promise.all(
@@ -838,6 +866,11 @@ export async function getOptions(
 	guildId: string,
 	level: number
 ): Promise<PanelOptions> {
+	if (!env.VITE_INTERNAL_URL) {
+		const { getLocalOptions } = await import('./local-data');
+		return getLocalOptions(level);
+	}
+
 	const [shiftTypes, punishmentTypes, presets, documentation] = await Promise.all([
 		readNames(token, `/${guildId}/GetServerShiftTypes`, 'ShiftTypes'),
 		call(token, `/${guildId}/GetServerPunishmentTypes`),

@@ -4,11 +4,11 @@
 
 	const { data } = $props();
 
-	const description = 'The people who build, run and support ERM Systems.';
+	const description = 'The people who build, run and support ERLCmod Systems.';
 	const fallbackAvatar = 'https://cdn.discordapp.com/embed/avatars/0.png';
 </script>
 
-<Meta title="Team - ERM Systems" {description} />
+<Meta title="Team - ERLCmod Systems" {description} />
 
 <section class="relative">
 	<div
@@ -19,7 +19,7 @@
 	<div class="relative mx-auto max-w-275 px-6 pt-20 pb-16 text-center">
 		<p class="text-sm font-semibold">Team</p>
 		<h1 class="mt-2 text-4xl font-bold tracking-[-0.03em] text-balance sm:text-5xl">
-			The people behind ERM.
+			The people behind ERLCmod.
 		</h1>
 		<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-balance text-muted">
 			{description}

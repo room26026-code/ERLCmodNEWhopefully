@@ -13,10 +13,19 @@ import {
 	unlinkRoblox,
 	type Preferences
 } from '$lib/server/user';
+import {
+	addMessage,
+	clearBanner,
+	deleteMessage,
+	getLoginContent,
+	isAdmin,
+	saveBanner
+} from '$lib/server/login-content';
 import type { Actions, PageServerLoad } from './$types';
 
 export type { Preferences } from '$lib/server/user';
 export type { Stats } from '$lib/stats';
+export type { LoginContent } from '$lib/server/login-content';
 
 export const load: PageServerLoad = async ({ cookies, depends, locals, url }) => {
 	depends('app:profile');
@@ -37,7 +46,9 @@ export const load: PageServerLoad = async ({ cookies, depends, locals, url }) =>
 		staging: env.ENVIRONMENT === 'staging',
 		affiliates: env.ENVIRONMENT === 'affiliates',
 		stats: getStats(token, { days: 365 }),
-		roblox: getRoblox(token)
+		roblox: getRoblox(token),
+		isAdmin: isAdmin(user.username),
+		loginContent: getLoginContent()
 	};
 };
 
@@ -92,5 +103,62 @@ export const actions: Actions = {
 			return fail(502, { message: 'Saved, but your preferences could not be read back.' });
 
 		return { preferences: stored };
+	},
+
+	addMessage: async ({ cookies, locals, request }) => {
+		const token = cookies.get(sessionCookie);
+		const user = await locals.session;
+		if (!token || !user) return fail(401, { message: 'Your session expired, sign in again.' });
+		if (!isAdmin(user.username)) return fail(403, { message: 'Not authorized.' });
+
+		const form = await request.formData();
+		const text = form.get('text')?.toString().trim();
+		if (!text) return fail(400, { message: 'Message cannot be empty.' });
+
+		addMessage(text);
+		return { loginContent: getLoginContent() };
+	},
+
+	deleteMessage: async ({ cookies, locals, request }) => {
+		const token = cookies.get(sessionCookie);
+		const user = await locals.session;
+		if (!token || !user) return fail(401, { message: 'Your session expired, sign in again.' });
+		if (!isAdmin(user.username)) return fail(403, { message: 'Not authorized.' });
+
+		const form = await request.formData();
+		const id = form.get('id')?.toString();
+		if (!id) return fail(400, { message: 'Message id is required.' });
+
+		deleteMessage(id);
+		return { loginContent: getLoginContent() };
+	},
+
+	uploadBanner: async ({ cookies, locals, request }) => {
+		const token = cookies.get(sessionCookie);
+		const user = await locals.session;
+		if (!token || !user) return fail(401, { message: 'Your session expired, sign in again.' });
+		if (!isAdmin(user.username)) return fail(403, { message: 'Not authorized.' });
+
+		const form = await request.formData();
+		const file = form.get('banner') as File;
+		if (!file || file.size === 0) return fail(400, { message: 'No file selected.' });
+
+		const type = file.type;
+		if (!['image/png', 'image/jpeg', 'image/webp'].includes(type))
+			return fail(400, { message: 'Only PNG, JPEG, or WebP images are allowed.' });
+
+		const buffer = Buffer.from(await file.arrayBuffer());
+		saveBanner(buffer, type);
+		return { loginContent: getLoginContent() };
+	},
+
+	clearBanner: async ({ cookies, locals }) => {
+		const token = cookies.get(sessionCookie);
+		const user = await locals.session;
+		if (!token || !user) return fail(401, { message: 'Your session expired, sign in again.' });
+		if (!isAdmin(user.username)) return fail(403, { message: 'Not authorized.' });
+
+		clearBanner();
+		return { loginContent: getLoginContent() };
 	}
 };

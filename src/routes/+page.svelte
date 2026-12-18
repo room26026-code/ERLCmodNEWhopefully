@@ -88,7 +88,7 @@
 		{
 			title: 'Whitelabel',
 			slug: 'whitelabel',
-			body: 'Customize ERM to match your server branding with our whitelabel feature.',
+			body: 'Customize ERLCmod to match your server branding with our whitelabel feature.',
 			span: 'md:col-span-2',
 			icon: Palette
 		}
@@ -96,8 +96,8 @@
 </script>
 
 <Meta
-	title="ERM Systems - Streamlining ROBLOX Game Management"
-	description="ERM gives roleplay communities the tools to manage staff, sessions, moderation, shifts, logs, and server activity from one clean dashboard."
+	title="ERLCmod - Streamlining ROBLOX Game Management"
+	description="ERLCmod gives roleplay communities the tools to manage staff, sessions, moderation, shifts, logs, and server activity from one clean dashboard."
 />
 
 <section class="relative overflow-hidden">
@@ -118,7 +118,7 @@
 			</h1>
 
 			<p class="mt-7 max-w-lg text-lg leading-relaxed text-muted">
-				ERM gives roleplay communities the tools to manage staff, sessions, moderations, shifts,
+				ERLCmod gives roleplay communities the tools to manage staff, sessions, moderations, shifts,
 				logs, and server activity from one clean dashboard.
 			</p>
 
@@ -128,7 +128,7 @@
 					data-sveltekit-reload
 					class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
 				>
-					Invite ERM
+					Invite ERLCmod
 				</a>
 				<a
 					href={resolve('/guilds')}
@@ -157,7 +157,7 @@
 				<div class="hero-frame-inner">
 					<enhanced:img
 						src={panelImage}
-						alt="The ERM moderation panel showing live logs, server details, and punishments"
+						alt="The ERLCmod moderation panel showing live logs, server details, and punishments"
 						sizes="(min-width: 688px) 640px, calc(100vw - 3rem)"
 						class="w-full rounded-lg"
 						fetchpriority="high"
@@ -295,7 +295,7 @@
 						{#each current.images as image, i (image)}
 							<img
 								src={image}
-								alt="{current.name} using ERM"
+								alt="{current.name} using ERLCmod"
 								loading="lazy"
 								decoding="async"
 								class="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 {slide ===

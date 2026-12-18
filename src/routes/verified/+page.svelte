@@ -21,7 +21,7 @@
 		not_allowed: {
 			title: 'Cannot link this account',
 			headline: 'ROBLOX blocked the request',
-			body: 'ROBLOX does not allow OAuth verification for accounts under 13, a restriction they enforce on their end that ERM cannot see or override.',
+			body: 'ROBLOX does not allow OAuth verification for accounts under 13, a restriction they enforce on their end that ERLCmod cannot see or override.',
 			hint: 'If your account should qualify, check the birthdate in your ROBLOX account settings.'
 		},
 		unauthorized: {
@@ -57,7 +57,7 @@
 	});
 </script>
 
-<svelte:head><title>Verified - ERM Systems</title></svelte:head>
+<svelte:head><title>Verified - ERLCmod Systems</title></svelte:head>
 
 {#if data.panel}
 	<section class="mx-auto max-w-150 px-6 py-28 text-center">
@@ -154,7 +154,7 @@
 			{/await}
 		</h1>
 
-		<p class="mt-3 text-muted">Your ROBLOX account is now linked to ERM.</p>
+		<p class="mt-3 text-muted">Your ROBLOX account is now linked to ERLCmod.</p>
 
 		<div class="mt-10 rounded-2xl border border-line bg-surface p-6 text-left">
 			<h2 class="text-sm tracking-wide text-muted uppercase">What is next</h2>

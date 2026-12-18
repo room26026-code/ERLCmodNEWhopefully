@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: erlcmod
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node build
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_VERSION
+        value: 22.0.0
+      - key: VITE_INTERNAL_URL
+        sync: false
+      - key: ENVIRONMENT
+        sync: false
+    disk:
+      name: cache-data
+      mountPath: /app/.cache
+      sizeGB: 1

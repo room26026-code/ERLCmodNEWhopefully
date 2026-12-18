@@ -1,6 +1,6 @@
 {
-	"name": "ERM Systems",
-	"short_name": "ERM",
+	"name": "ERLCmod",
+	"short_name": "ERLCmod",
 	"description": "Manage staff, sessions, moderations, shifts and server activity from one dashboard.",
 	"id": "/",
 	"start_url": "/guilds",

@@ -1,4 +1,3 @@
-import { avatarUrl } from '$lib/server/discord';
 import { getGuilds } from '$lib/server/guilds';
 import { getNotifications } from '$lib/server/notifications';
 import { getStatus } from '$lib/server/status';
@@ -17,9 +16,9 @@ export const load: LayoutServerLoad = async ({ depends, fetch, locals, route }) 
 	const user = locals.session.then(
 		(session) =>
 			session && {
-				id: session.discordId,
+				id: session.id,
 				username: session.username,
-				avatarUrl: avatarUrl(session.discordId, session.avatar)
+				avatarUrl: ''
 			}
 	);
 

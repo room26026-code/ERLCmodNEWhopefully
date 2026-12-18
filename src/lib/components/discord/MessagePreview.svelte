@@ -233,7 +233,7 @@
 
 			<div class="min-w-0 flex-1">
 				<div class="flex items-center gap-2">
-					<span class="text-base font-medium text-white">ERM</span>
+					<span class="text-base font-medium text-white">ERLCmod</span>
 					<span
 						class="flex items-center gap-0.5 rounded bg-[#5865f2] px-1 py-px text-[10px] font-semibold text-white"
 					>

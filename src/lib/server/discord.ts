@@ -108,7 +108,7 @@ export async function getProfile(discordId: string): Promise<DiscordProfile | nu
 export async function getBotProfile(): Promise<BotProfile | null> {
 	const cached = botProfile.get('bot');
 	if (cached) return cached;
-	if (!env.VITE_INTERNAL_URL) return null;
+	if (!env.VITE_INTERNAL_URL) return { username: 'ERLCmod', avatarUrl: '', bannerUrl: '', verified: false };
 
 	return botProfile.dedupe('bot', async () => {
 		try {
@@ -166,6 +166,11 @@ async function fetchGuildList<T>(
 }
 
 export async function getRoles(token: string, guildId: string): Promise<Role[] | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		const { getLocalRoles } = await import('./local-data');
+		return getLocalRoles(guildId);
+	}
+
 	const cached = roles.get(guildId);
 	if (cached) return cached;
 
@@ -193,6 +198,11 @@ export async function getRoles(token: string, guildId: string): Promise<Role[] |
 }
 
 export async function getChannels(token: string, guildId: string): Promise<Channel[] | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		const { getLocalChannels } = await import('./local-data');
+		return getLocalChannels();
+	}
+
 	const cached = channels.get(guildId);
 	if (cached) return cached;
 

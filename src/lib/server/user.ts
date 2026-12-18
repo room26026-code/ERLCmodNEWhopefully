@@ -86,6 +86,7 @@ async function call(token: string, path: string, method = 'GET', body?: unknown)
 }
 
 export async function getPreferences(token: string): Promise<Preferences | null> {
+	if (!env.VITE_INTERNAL_URL) return { ...defaults };
 	const body = await call(token, '/Users/Preferences');
 	if (!body) return null;
 
@@ -96,6 +97,7 @@ export async function getPreferences(token: string): Promise<Preferences | null>
 }
 
 export async function savePreferences(token: string, preferences: Preferences): Promise<boolean> {
+	if (!env.VITE_INTERNAL_URL) return true;
 	return (await call(token, '/Users/Preferences', 'POST', preferences)) !== null;
 }
 
@@ -143,7 +145,21 @@ export async function getRoblox(token: string): Promise<RobloxAccount | null> {
 }
 
 export async function endSession(token: string): Promise<boolean> {
-	return (await call(token, '/Auth/Logout', 'POST')) !== null;
+	try {
+		const response = await fetch('https://discord.com/api/oauth2/token/revoke', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams({
+				client_id: env.DISCORD_CLIENT_ID || '978662093408591912',
+				client_secret: env.DISCORD_CLIENT_SECRET ?? '',
+				token
+			}),
+			signal: AbortSignal.timeout(timeout)
+		});
+		return response.ok;
+	} catch {
+		return false;
+	}
 }
 
 export async function unlinkRoblox(token: string): Promise<boolean> {

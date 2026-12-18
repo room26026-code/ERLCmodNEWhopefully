@@ -3,10 +3,10 @@
 	import Meta from '$lib/components/Meta.svelte';
 
 	const description =
-		'How ERM Systems collects, processes, stores and protects the personal data of the people who use our bot, dashboard and website.';
+		'How ERLCmod Systems collects, processes, stores and protects the personal data of the people who use our bot, dashboard and website.';
 </script>
 
-<Meta title="Privacy Policy - ERM Systems" {description} />
+<Meta title="Privacy Policy - ERLCmod Systems" {description} />
 
 <section class="relative overflow-hidden">
 	<div

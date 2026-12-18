@@ -411,6 +411,16 @@ export async function getApplications(
 	token: string,
 	guildId: string
 ): Promise<ApplicationAccess | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		return {
+			applications: [],
+			isApplicationReviewer: true,
+			hasApplicationAccess: true,
+			permissionLevel: 3,
+			permissionName: 'Management'
+		};
+	}
+
 	const reply = await call(token, `/${guildId}/GetAllApplications`);
 	if (!reply?.ok) return null;
 

@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/private';
+import { getLocalSettings, saveLocalSettings } from './settings-store';
 import {
 	blankMessage,
 	ComponentType,
@@ -108,12 +109,12 @@ export function num(value: unknown, fallback = 0): number {
 
 export function id(value: unknown): string {
 	const single = String(value ?? '');
-	return /^\d{17,20}$/.test(single) ? single : '';
+	return single;
 }
 
 export function ids(value: unknown): string[] {
 	const list = Array.isArray(value) ? value : value === undefined || value === null ? [] : [value];
-	return list.map((entry) => String(entry)).filter((entry) => /^\d{17,20}$/.test(entry));
+	return list.map((entry) => String(entry)).filter((entry) => entry.length > 0);
 }
 
 export function payload(form: FormData): Record<string, unknown> | null {
@@ -152,6 +153,35 @@ export async function getSettings(
 	token: string,
 	guildId: string
 ): Promise<Record<string, unknown> | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		const local = getLocalSettings(guildId);
+		if (Object.keys(local).length) return local;
+
+		const { getServerById } = await import('./servers');
+		const server = getServerById(guildId);
+		if (server) {
+			const seeded = {
+				customisation: { prefix: '>' },
+				staff_management: {
+					role: [server.ownerId],
+					admin_role: [server.ownerId],
+					management_role: [server.ownerId],
+					enabled: true,
+					channel: 'ch-requests',
+					loa_role: []
+				},
+				shift_management: { enabled: true, channel: 'ch-shifts', quota: 14400 },
+				punishments: { channel: 'ch-punishments', enabled: true },
+				erm_log_channel: 'ch-logs',
+				sessions: { channel_id: 'ch-sessions' },
+				onboarding: { completed: false, skipped: [] }
+			};
+			saveLocalSettings(guildId, seeded);
+			return seeded;
+		}
+		return {};
+	}
+
 	const cached = settings.get(guildId);
 	if (cached) return cached;
 
@@ -170,6 +200,12 @@ export async function saveSettings(
 	patch: Record<string, unknown>,
 	section = ''
 ): Promise<string | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		saveLocalSettings(guildId, patch);
+		settings.delete(guildId);
+		return null;
+	}
+
 	const query = section ? `?section=${encodeURIComponent(section)}` : '';
 	const reply = await call(token, guildId, `/SaveServerSettings${query}`, 'PATCH', patch);
 	if (!reply?.ok) return reason(reply, 'Could not save your settings, try again.');
@@ -192,6 +228,8 @@ export async function getDocumentation(
 	token: string,
 	guildId: string
 ): Promise<DocumentationType[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
+
 	const cached = documentation.get(guildId);
 	if (cached) return cached;
 
@@ -463,6 +501,11 @@ export async function getPriorities(
 	token: string,
 	guildId: string
 ): Promise<PrioritySettings | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		const raw = getLocalSettings(guildId);
+		return readPriorities(raw);
+	}
+
 	const cached = priorities.get(guildId);
 	if (cached) return cached;
 
@@ -536,6 +579,12 @@ export async function savePriorities(
 	guildId: string,
 	value: PrioritySettings
 ): Promise<string | null> {
+	if (!env.VITE_INTERNAL_URL) {
+		saveLocalSettings(guildId, { priorities: value });
+		priorities.delete(guildId);
+		return null;
+	}
+
 	const reply = await call(token, guildId, '/SavePrioritySettings', 'POST', value);
 	if (!reply?.ok) return reason(reply, 'Could not save your priority settings, try again.');
 
@@ -547,6 +596,8 @@ export async function getPunishmentTypes(
 	token: string,
 	guildId: string
 ): Promise<PunishmentType[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
+
 	const cached = punishmentTypes.get(guildId);
 	if (cached) return cached;
 
@@ -599,6 +650,8 @@ export async function getServerLink(
 	token: string,
 	guildId: string
 ): Promise<{ linked: boolean } | null> {
+	if (!env.VITE_INTERNAL_URL) return { linked: false };
+
 	const cached = links.get(guildId);
 	if (cached) return cached;
 
@@ -641,6 +694,8 @@ export async function getServerInformation(
 	token: string,
 	guildId: string
 ): Promise<ServerInformation | null> {
+	if (!env.VITE_INTERNAL_URL) return null;
+
 	const cached = servers.get(guildId);
 	if (cached) return cached;
 
@@ -739,6 +794,8 @@ export async function getHistoricLogs(
 	token: string,
 	guildId: string
 ): Promise<HistoricLog[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
+
 	const reply = await call(token, guildId, '/GetHistoricLogs');
 	if (!reply?.ok) return null;
 
@@ -825,6 +882,8 @@ export async function getRollbackProgress(
 }
 
 export async function getPermissionCatalogue(token: string, guildId: string) {
+	if (!env.VITE_INTERNAL_URL) return [];
+
 	const reply = await call(token, guildId, '/permissions/catalogue');
 	if (!reply?.ok) return null;
 
@@ -832,6 +891,8 @@ export async function getPermissionCatalogue(token: string, guildId: string) {
 }
 
 export async function getGuildPermissions(token: string, guildId: string) {
+	if (!env.VITE_INTERNAL_URL) return { mode: 'default', roles: [] };
+
 	const reply = await call(token, guildId, '/permissions');
 	if (!reply?.ok) return null;
 

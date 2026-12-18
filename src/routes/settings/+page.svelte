@@ -9,6 +9,7 @@
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import ActivityGraph from '$lib/components/ActivityGraph.svelte';
+	import LoginContentManager from '$lib/components/LoginContentManager.svelte';
 	import Switch from '$lib/components/Switch.svelte';
 	import { navbar, setNavbar } from '$lib/navbar.svelte';
 	import { setTheme, theme, themes } from '$lib/theme.svelte';
@@ -172,11 +173,11 @@
 	}}
 />
 
-<svelte:head><title>Settings - ERM Systems</title></svelte:head>
+<svelte:head><title>Settings - ERLCmod Systems</title></svelte:head>
 
 <section class="mx-auto max-w-350 px-6 py-16">
 	<h1 class="text-4xl font-bold tracking-[-0.03em]">Settings</h1>
-	<p class="mt-3 text-muted">Your accounts, your activity, and how ERM works for you.</p>
+	<p class="mt-3 text-muted">Your accounts, your activity, and how ERLCmod works for you.</p>
 
 	<div
 		class="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[24rem_minmax(0,1fr)]"
@@ -366,7 +367,7 @@
 					<div class="flex flex-wrap items-center gap-4 border-b border-line px-6 py-5">
 						<div class="flex-1">
 							<h2 class="font-semibold">Automation</h2>
-							<p class="mt-1 text-sm text-muted">How ERM works with you outside the dashboard.</p>
+							<p class="mt-1 text-sm text-muted">How ERLCmod works with you outside the dashboard.</p>
 						</div>
 
 						<button
@@ -551,7 +552,7 @@
 			<div class="rounded-xl border border-line bg-surface">
 				<div class="border-b border-line px-6 py-5">
 					<h2 class="font-semibold">Appearance</h2>
-					<p class="mt-1 text-sm text-muted">How ERM looks on this device.</p>
+					<p class="mt-1 text-sm text-muted">How ERLCmod looks on this device.</p>
 				</div>
 
 				<fieldset class="border-b border-line px-6 py-5">
@@ -603,6 +604,10 @@
 					<Switch bind:checked={navbar.floating} label="Floating navbar" onchange={setNavbar} />
 				</label>
 			</div>
+
+		{#if data.isAdmin}
+			<LoginContentManager content={data.loginContent} />
+		{/if}
 		</div>
 	</div>
 </section>

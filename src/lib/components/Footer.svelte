@@ -42,7 +42,7 @@
 					icon: BookOpen,
 					external: true
 				},
-				{ label: 'Invite ERM', href: resolve('/invite'), icon: Plus, reload: true },
+				{ label: 'Invite ERLCmod', href: resolve('/invite'), icon: Plus, reload: true },
 				{ label: 'Terms of Service', href: resolve('/terms'), icon: Scale },
 				{ label: 'Privacy Policy', href: resolve('/privacy'), icon: Lock }
 			]
@@ -102,9 +102,9 @@
 <footer class="border-t border-line">
 	<div class="mx-auto flex max-w-275 flex-col gap-10 px-6 py-12 md:flex-row md:gap-12">
 		<div class="flex flex-col gap-3 md:w-1/3">
-			<a href={resolve('/')} class="tap flex items-center gap-2" aria-label="ERM Systems">
-				<img src="/branding/ERMred.svg" alt="" class="h-6 w-6" />
-				<span class="font-semibold tracking-tight">ERM</span>
+			<a href={resolve('/')} class="tap flex items-center gap-2" aria-label="ERLCmod">
+				<img src="/branding/erlcmod.png" alt="" class="h-7 w-auto" />
+				<span class="font-semibold tracking-tight">ERLCmod</span>
 			</a>
 			<p class="max-w-xs text-sm leading-relaxed text-muted">
 				The all-in-one approach to game moderation logging, shift logging, and more.
@@ -154,7 +154,7 @@
 		<div
 			class="mx-auto flex max-w-275 flex-col-reverse gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
 		>
-			<p class="text-sm text-muted">&copy; {year} ERM Systems. All rights reserved.</p>
+			<p class="text-sm text-muted">&copy; {year} ERLCmod. All rights reserved.</p>
 
 			<a
 				href={resolve('/status')}

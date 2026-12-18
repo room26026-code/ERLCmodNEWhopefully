@@ -203,8 +203,8 @@
 />
 
 <Meta
-	title="Your Servers - ERM Systems"
-	description="Open the ERM dashboard for any Discord server you manage."
+	title="Your Servers - ERLCmod Systems"
+	description="Open the ERLCmod dashboard for any Discord server you manage."
 />
 
 <section class="mx-auto max-w-350 px-6 py-16">
@@ -252,12 +252,11 @@
 			</form>
 
 			<a
-				href={utm(resolve('/invite'), 'guilds-header') as ResolvedPathname}
-				data-sveltekit-reload
+				href={resolve('/make-server') as ResolvedPathname}
 				class="flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-85 pointer-coarse:py-3"
 			>
 				<Plus class="h-4 w-4" />
-				Add server
+				Make server
 			</a>
 		</div>
 	</div>
@@ -299,14 +298,13 @@
 	{:else if !list.length}
 		<div class="mt-10 rounded-xl border border-line bg-surface p-10 text-center">
 			<h2 class="text-xl font-semibold">No servers yet</h2>
-			<p class="mt-2 text-muted">You do not have access to any server using ERM.</p>
+			<p class="mt-2 text-muted">You do not have access to any server using ERLCmod.</p>
 			<a
-				href={utm(resolve('/invite'), 'guilds-empty') as ResolvedPathname}
-				data-sveltekit-reload
+				href={resolve('/make-server') as ResolvedPathname}
 				class="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-85 pointer-coarse:py-3"
 			>
 				<Plus class="h-4 w-4" />
-				Invite ERM
+				Make a server
 			</a>
 		</div>
 	{:else}

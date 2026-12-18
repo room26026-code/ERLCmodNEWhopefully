@@ -1,3 +1,4 @@
+import { env } from '$env/dynamic/private';
 import { defaultAvatar } from './discord';
 import { call, getDiscordProfiles, type Reply } from './panel';
 
@@ -37,6 +38,7 @@ function readLoa(raw: Record<string, unknown>): LoaRecord {
 }
 
 export async function getGuildLoas(token: string, guildId: string): Promise<LoaRecord[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
 	const reply = await call(token, `/${guildId}/GetServerLOAs`);
 	if (!reply || reply.status !== 200) return null;
 
@@ -92,6 +94,7 @@ export async function startLoa(
 	expiry: number,
 	message: string
 ): Promise<string | null> {
+	if (!env.VITE_INTERNAL_URL) return null;
 	const reply = await call(token, `/${guildId}/StartUserLOA`, {
 		method: 'POST',
 		body: JSON.stringify({ expiry: String(expiry), reason: message })
@@ -150,6 +153,7 @@ export async function deleteLoa(
 }
 
 export async function getMyLoas(token: string, guildId: string): Promise<LoaRecord[] | null> {
+	if (!env.VITE_INTERNAL_URL) return [];
 	const reply = await call(token, `/${guildId}/GetUserLOAs`);
 	if (!reply || reply.status !== 200) return null;
 
@@ -166,6 +170,7 @@ export async function endMyLoa(
 	guildId: string,
 	loaId: string
 ): Promise<string | null> {
+	if (!env.VITE_INTERNAL_URL) return null;
 	const reply = await call(token, `/${guildId}/EndMyLOA/${loaId}`, { method: 'POST' });
 	if (!reply || reply.status !== 200) {
 		return reason(reply, 'Could not end that leave, try again.');

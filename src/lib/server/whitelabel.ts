@@ -97,6 +97,14 @@ function normalize(raw: Record<string, unknown>): WhitelabelSettings {
 }
 
 export async function getWhitelabel(token: string, guildId: string): Promise<WhitelabelResult> {
+	if (!env.VITE_INTERNAL_URL) {
+		return {
+			status: 'ok',
+			active: false,
+			whitelabel: { botName: '', avatarUrl: '', bannerUrl: '', bio: '' }
+		};
+	}
+
 	const reply = await call(token, guildId, '/panel/whitelabel');
 	if (!reply?.ok) return { status: 'unavailable', active: false, whitelabel: null };
 
@@ -112,6 +120,7 @@ export async function saveWhitelabel(
 	guildId: string,
 	settings: WhitelabelSettings
 ): Promise<string | null> {
+	if (!env.VITE_INTERNAL_URL) return null;
 	const reply = await call(token, guildId, '/panel/whitelabel', 'PUT', {
 		bot_name: settings.botName,
 		avatar_url: settings.avatarUrl,

@@ -142,7 +142,7 @@
 			</div>
 
 			<Callout>
-				Requests are sent with /staff request in Discord, and the staff counts come from ERM shifts
+				Requests are sent with /staff request in Discord, and the staff counts come from ERLCmod shifts
 				that are currently open, not from your ER:LC server.
 			</Callout>
 		</Card>
